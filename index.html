@@ -330,6 +330,7 @@
       <div class="side-progress" id="prog-all"></div>
       <hr class="side-sep">
       <button class="side-entry" id="lecBtnWs" aria-pressed="false"><b>Worksheets</b><span class="note">Worksheet 2: Friday, October 9, 2026</span><span class="note">Worksheet 3: Friday, October 16, 2026</span><span class="note">Worksheet 5: Friday, October 30, 2026</span><span class="note">Worksheet 6: Friday, November 6, 2026</span><span class="note">Worksheet 7: Friday, November 13, 2026</span><span class="note">Odds ratios + dbSNP entries</span></button>
+      <button class="side-entry" id="lecBtnSneaky" aria-pressed="false"><b>Possible Exam Questions</b><span class="note">Sneaky combinations: pieces she taught separately, never combined</span><span class="note">Built from the Midterm 1 Question 25 pattern</span></button>
     </aside>
 
     <main class="content" id="contentTop">
@@ -586,6 +587,17 @@
       <h2>Worksheets</h2>
       <p class="muted" style="margin-top:0">Worksheets are given most weeks and are due Fridays at 9 PM. Pick a worksheet tab below: each one shows the actual worksheet pages, with every question worked step by step, the formula summary, and practice problems whose answers stay hidden until you tap them.</p>
       <div id="worksheetsList"></div>
+    </div>
+  </section>
+
+  <!-- POSSIBLE EXAM QUESTIONS -->
+  <section class="panel" id="sneakyPanel">
+    <div class="card">
+      <div class="steplabel">Final exam watch list</div>
+      <h2>Possible Exam Questions</h2>
+      <p class="muted" style="margin-top:0">These are predictions, built from how Dr. Petrie writes questions. On Midterm 1, Question 25 asked which polymerase error gives the lowest quality score. Every piece of that question was taught in Lecture 5, but the pieces were never combined in class: the answer turned on WHEN the error happens, because early errors spread and late errors stay tiny. The questions below follow that same shape. Each one names where she taught the pieces, shows the question the way it could appear on the final, and walks the reasoning step by step.</p>
+      <p class="muted">The master habit: whenever a question puts an event inside a multi step process, ask three things. Which step is it in? How early is it? How many copies does it spread to before anyone looks? That one habit answers Question 25 and most of the list below.</p>
+      <div id="sneakyList"></div>
     </div>
   </section>
 
@@ -3127,6 +3139,122 @@ var SKILLS7=['terms','trees'];
   document.getElementById('lecBtn20').addEventListener('click', function(){ setLecture('lec20'); refreshScope(); showToast('Lecture 20: Thu Dec 3, 2026'); document.getElementById('contentTop').scrollIntoView({behavior:'smooth'}); });
   document.getElementById('lecBtnAll').addEventListener('click', function(){ setLecture('all'); refreshScope(); showToast('All Lectures: cumulative review'); document.getElementById('contentTop').scrollIntoView({behavior:'smooth'}); });
   document.getElementById('lecBtnWs').addEventListener('click', function(){ showWorksheetsView(); document.getElementById('contentTop').scrollIntoView({behavior:'smooth'}); });
+  // ---------- Possible Exam Questions (sneaky combinations) ----------
+  var SNEAKY=[
+    {title:'The one that already happened: the cluster error', from:'Midterm 1, Question 25 • pieces taught in Lecture 5',
+     q:'A polymerase makes a mistake while building an Illumina cluster, or later while sequencing. Which event gives the lowest quality score?',
+     steps:[
+       'Before any reading happens, each DNA fragment is copied again and again until it forms a cluster of hundreds to thousands of identical copies. The machine reads the whole cluster\u2019s combined glow, never one molecule alone.',
+       'If the mistake happens early in that copying, the wrong base sits in one of the first copies, and that copy gets copied too. About half the finished cluster ends up carrying the wrong base at that position.',
+       'Half the cluster glowing one color and half another is a mixed signal. The quality score is the strongest color\u2019s intensity divided by the total intensity of all four colors, so a mixed signal drags the score down to its lowest.',
+       'If the mistake happens in one molecule during the sequencing itself, it is one copy out of a thousand. The correct glow drowns it out and the score stays high.'],
+     trap:'The sequencing mistake sounds like the real error and the copying mistake sounds like a warm up act. It is backwards: copying mistakes are the dangerous ones, because copying is what spreads them.',
+     verdict:'An early error in cluster generation gives the lowest quality score.'},
+    {title:'When a mutation happens decides how much of the body carries it', from:'Lecture 20 • strongest candidate',
+     q:'Rank these by how much of a person carries the mutation, and by whether children can inherit it: a mutation in the first cell division after fertilization; a mutation in one skin cell at age 30; a mutation during meiosis in a parent.',
+     steps:[
+       'Every cell in the body is a copy of copies, starting from one fertilized egg.',
+       'A mutation is copied into every descendant of the cell it happened in, and into nothing else.',
+       'So a mutation in the first division lands in roughly half the body\u2019s cells. A mutation at age 30 in one skin cell lands only in that cell\u2019s small patch of descendants.',
+       'A germline mutation, the meiosis kind, is the opposite extreme: it sits in the egg or sperm, so it lands in every cell of the child. It is also the only one of the three a child can inherit at all.'],
+     trap:'Somatic and germline were defined as separate vocabulary words. The question hides inside the timing: same kind of event, three different moments, three completely different sizes of consequence.',
+     verdict:'By body coverage: germline (all of the child) biggest, then first division (about half), then adult skin cell (a tiny patch). Only the germline one can be inherited.'},
+    {title:'The 10 read rule quietly moves the detection limit', from:'Lecture 20 • strongest candidate',
+     q:'A tumor sample is sequenced at coverage 1,000. A variant shows up in 5 of the reads. Is it a real rare variant or a sequencing error? And at coverage 100, which do you trust more: a variant at 10 percent frequency, or one at 1 percent?',
+     steps:[
+       'The simple rule from Poll 5: to detect a variant at frequency f, coverage must be at least 1 divided by f. At frequency 0.1, you need at least 10 sequences.',
+       'But one single read showing a variant could just be a sequencing mistake. In lecture she added the trust rule out loud: researchers will not consider a variant real unless about 10 reads support it. It was never polled and never put in the practice set.',
+       'So the real detection limit is: smallest trustworthy frequency = 10 divided by coverage.',
+       'At coverage 1,000: 10 divided by 1,000 is 1 in 100, which is 1 percent. A variant in 5 of 1,000 reads is 0.5 percent, below the trust line, so it cannot be called real.',
+       'At coverage 100: a 10 percent variant gives about 10 supporting reads, trustworthy. A 1 percent variant gives about 1 read, not trustworthy, even though it was technically detected.'],
+     trap:'Poll 5 trained the 1 read version of the rule. The 10 read version lived in one spoken sentence. A question that uses the spoken version will punish anyone who only memorized the poll.',
+     verdict:'Trust needs about 10 supporting reads, so the real limit is 10 divided by coverage, not 1 divided by coverage.'},
+    {title:'Losing one copy of p53: small in an elephant, serious in a human', from:'Lecture 20',
+     q:'A mutation knocks out one copy of p53 in a single cell. In which animal is that cell closer to becoming cancerous, a human or an elephant, and why?',
+     steps:[
+       'p53 is a guard. While at least one working copy remains, the cell can still sense DNA damage, stop dividing, repair, or die.',
+       'A human cell has effectively one p53 gene, two alleles. Knocking copies out eats through the whole guard quickly.',
+       'An elephant cell has 20 copies of p53. One knockout leaves 19 working guards.',
+       'Cancer needs the guard fully gone, so the elephant cell needs many more independent knockout hits inside the same cell lineage before it can break free.'],
+     trap:'The practice set only asks you to name Peto\u2019s paradox: why don\u2019t large animals get more cancer. Naming it is not the same as using the copy numbers, and the copy numbers are the part she chose to teach.',
+     verdict:'The human cell is closer. The elephant\u2019s 19 remaining copies are the mechanistic answer to Peto\u2019s paradox.'},
+    {title:'Where a nonsense mutation lands decides how much protein is lost', from:'Lectures 6 and 8',
+     q:'Two genes each get a nonsense mutation. In one it sits near the start codon; in the other it sits near the normal stop codon. Which protein is more damaged?',
+     steps:[
+       'A protein is built from the start codon to the stop codon, in order.',
+       'A nonsense mutation creates a stop where none belongs. Everything after that point is never built.',
+       'Near the start: almost the entire protein is missing. The protein is almost certainly dead.',
+       'Near the end: only the last few amino acids are missing. The protein may still mostly work.'],
+     trap:'Mutation types were only ever sorted one at a time, like a vocabulary quiz. Her own definition says a nonsense mutation truncates the protein EARLY, and that word early is the whole question: how early decides how much is lost.',
+     verdict:'The nonsense mutation near the start codon does far more damage. Same mutation type, opposite outcome, decided purely by position.'},
+    {title:'A bad mutation before duplication versus after duplication', from:'Lecture 18 • also touches Quiz 8',
+     q:'A gene suffers a harmful mutation. Which leaves the organism worse off: the mutation happens first and the gene duplicates afterward, or the gene duplicates first and one copy mutates afterward?',
+     steps:[
+       'Duplication copies whatever is there, good or bad. It does not check quality.',
+       'Mutation after duplication: copy one stays working, copy two is broken or free to experiment. The organism keeps the original function. This is the version Quiz 8 tested.',
+       'Mutation before duplication: the single gene breaks first, then gets copied. Now there are two broken copies and zero working ones. This version was never posed.',
+       'So duplication only protects against mutations that arrive after it.'],
+     trap:'The safe sounding answer is that duplication always gives you a backup. The backup only exists if the good copy was there to be copied.',
+     verdict:'Mutation first, duplication second is far worse: both copies inherit the damage and no working copy survives.'},
+    {title:'mRNA steady state: two knobs turned at once', from:'Lecture 13',
+     q:'A cell doubles transcription of a gene and also doubles degradation of its mRNA, for example by adding a microRNA. What happens to the amount of that mRNA? What if only the microRNA is added?',
+     steps:[
+       'The amount of an mRNA is a balance: what is made minus what is destroyed.',
+       'Steady state means the two rates match. It does not mean nothing is happening.',
+       'Double both rates: the balance point does not move, so the level stays the same. The mRNA just turns over faster.',
+       'Add the microRNA alone: destruction speeds up while making stays the same, so the level falls until destruction, now acting on fewer molecules, matches making again. That is a new, lower steady state.'],
+     trap:'Steady state sounds like frozen or cannot change. It only means balanced right now, and any one sided change moves it.',
+     verdict:'Both knobs doubled: level unchanged. MicroRNA alone: level drops to a lower steady state.'},
+    {title:'Bisulfite reads that disagree with each other', from:'Lecture 15 • borrows the Lecture 20 frequency idea',
+     q:'At one position where the reference genome has a C, 10 bisulfite reads cover the spot. Seven reads show C and three reads show T. Is the position methylated?',
+     steps:[
+       'Judge only positions where the reference has a C. This is one, so the position counts.',
+       'Inside each single DNA molecule the rule is yes or no: a C that stayed C was methylated and protected; a C that turned into T was unmethylated and converted.',
+       'Different reads come from different molecules, which come from different cells, or from the two different alleles.',
+       'Seven of ten staying C means about 70 percent of the sampled molecules were methylated at that position: methylated in some cells, or on one allele, but not everywhere.'],
+     trap:'Every bisulfite example in lecture and in the practice key used exactly one read, so the answer was always a clean yes or no. Ten reads turn it into a fraction, the same move she taught for tumor deep sequencing in Lecture 20.',
+     verdict:'Neither a plain yes nor a plain no: about 70 percent methylated in the sample.'},
+    {title:'The plastic response continuum, run backwards', from:'Lecture 15',
+     q:'The environment flips back to normal after a long exposure. Which response disappears first, and which one lingers longest? And which mechanism fits a five minute heat spike, versus an exposure that lasts for years?',
+     steps:[
+       'The continuum is ordered by how long each change lasts: direct protein response first and shortest, then gene mediated expression change, then histone modification, then DNA methylation, longest.',
+       'Lasts longest and slowest to undo are the same property read from the other end.',
+       'So when conditions flip back: the direct protein response vanishes almost at once, expression changes fade as the mRNAs turn over, histone marks fade more slowly, and methylation can persist for life.',
+       'Matching mechanism to exposure: a brief spike can only use the fast end, the protein itself responding. A lifelong exposure is the only kind where slow, durable methylation makes sense.'],
+     trap:'Every poll used the continuum in the forward direction, naming one example. Running it backwards, or matching it to a timescale, was never asked, and reverse direction ranking is one of her known traps: remember Poll 5 in Lecture 20, where which end of the axis meant rarity was the entire question.',
+     verdict:'Direct response disappears first; methylation lingers longest.'},
+    {title:'A GWAS hit cannot tell you which SNP in the block is the culprit', from:'Lecture 11',
+     q:'A tagSNP is strongly associated with a disease. Is the tagSNP the SNP that causes the disease?',
+     steps:[
+       'A SNP chip measures only the tagSNP. The neighboring SNPs are inferred, not measured.',
+       'The whole haplotype block tends to be inherited together, so every SNP in the block is associated with the disease at nearly the same strength.',
+       'Association data alone cannot separate them. The measured tagSNP and each inferred neighbor fit the data equally well.',
+       'So the tagSNP is a marker. The causal SNP could be any member of the block until other experiments are done. She said this once, out loud, and never polled it.'],
+     trap:'A strong association feels like an identification. It is only a location: the block lights up together, and the brightest measured spot is not automatically the cause.',
+     verdict:'You cannot tell from the GWAS. The tagSNP marks the neighborhood; the culprit could be any SNP in the block.'}
+  ];
+  function renderSneaky(){
+    var wrap=document.getElementById('sneakyList'); if(!wrap) return;
+    var h='';
+    SNEAKY.forEach(function(s,i){
+      h+='<div class="interp-sec"><div class="steplabel">'+s.from+'</div><h3>'+(i)+'. '+s.title+'</h3>';
+      h+='<p><b>The question could look like this:</b> '+s.q+'</p><ol style="margin:6px 0 6px 18px;padding:0">';
+      s.steps.forEach(function(st){ h+='<li style="margin:4px 0">'+st+'</li>'; });
+      h+='</ol><p><b>The trap:</b> '+s.trap+'</p><p><b>Verdict:</b> '+s.verdict+'</p></div>';
+    });
+    wrap.innerHTML=h;
+  }
+  function showSneakyView(){
+    document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('active'); });
+    var el=document.getElementById('sneakyPanel'); if(el) el.classList.add('active');
+    var pn=document.getElementById('pathNav'); if(pn) pn.style.display='none';
+    var sl=document.getElementById('stepsList'); if(sl) sl.style.display='none';
+    var cc=document.getElementById('continueCard'); if(cc) cc.style.display='none';
+    document.querySelectorAll('.side-entry').forEach(function(x){ var on=x.id==='lecBtnSneaky'; x.classList.toggle('selected', on); x.setAttribute('aria-pressed', on?'true':'false'); });
+    renderSneaky();
+    renderPathUI();
+  }
+  document.getElementById('lecBtnSneaky').addEventListener('click', function(){ showSneakyView(); document.getElementById('contentTop').scrollIntoView({behavior:'smooth'}); });
 
   // ---------- storage ----------
   var FKEY='bieb146_github_flash_v1', QKEY='bieb146_github_quiz_v1', SKKEY='bieb146_github_skills_v1';
@@ -6772,7 +6900,7 @@ var SKILLS7=['terms','trees'];
 
   // init
   var startLec=(pathStore.lecture && pathStore.lecture!=='worksheets') ? pathStore.lecture : 'lec8';
-  setLecture(startLec); renderCard(); renderQuiz(); newDrill(); newExamQ(); updateProgress(); renderSkills(); renderWorksheets(); renderPathUI();
+  setLecture(startLec); renderCard(); renderQuiz(); newDrill(); newExamQ(); updateProgress(); renderSkills(); renderWorksheets(); renderPathUI();renderWorksheets(); renderSneaky(); renderPathUI();
 })();
 </script>
 </body>
