@@ -330,7 +330,7 @@
       <div class="side-progress" id="prog-all"></div>
       <hr class="side-sep">
       <button class="side-entry" id="lecBtnWs" aria-pressed="false"><b>Worksheets</b><span class="note">Worksheet 2: Friday, October 9, 2026</span><span class="note">Worksheet 3: Friday, October 16, 2026</span><span class="note">Worksheet 5: Friday, October 30, 2026</span><span class="note">Worksheet 6: Friday, November 6, 2026</span><span class="note">Worksheet 7: Friday, November 13, 2026</span><span class="note">Odds ratios + dbSNP entries</span></button>
-      <button class="side-entry" id="lecBtnSneaky" aria-pressed="false"><b>Possible Exam Questions</b><span class="note">Sneaky combinations: pieces she taught separately, never combined</span><span class="note">Built from the Midterm 1 Question 25 pattern</span></button>
+      <button class="side-entry" id="lecBtnSneaky" aria-pressed="false"><b>Possible Final Questions</b><span class="note">Sneaky combinations: pieces she taught separately, never combined</span><span class="note">Built from the Midterm 1 Question 25 pattern</span></button>
     </aside>
 
     <main class="content" id="contentTop">
@@ -590,13 +590,17 @@
     </div>
   </section>
 
-  <!-- POSSIBLE EXAM QUESTIONS -->
+  <!-- POSSIBLE FINAL QUESTIONS -->
   <section class="panel" id="sneakyPanel">
     <div class="card">
       <div class="steplabel">Final exam watch list</div>
-      <h2>Possible Exam Questions</h2>
+      <h2>Possible Final Questions</h2>
       <p class="muted" style="margin-top:0">These are predictions, built from how Dr. Petrie writes questions. On Midterm 1, Question 25 asked which polymerase error gives the lowest quality score. Every piece of that question was taught in Lecture 5, but the pieces were never combined in class: the answer turned on WHEN the error happens, because early errors spread and late errors stay tiny. The questions below follow that same shape. Each one names where she taught the pieces, shows the question the way it could appear on the final, and walks the reasoning step by step.</p>
       <p class="muted">The master habit: whenever a question puts an event inside a multi step process, ask three things. Which step is it in? How early is it? How many copies does it spread to before anyone looks? That one habit answers Question 25 and most of the list below.</p>
+<div class="interp-sec"><div class="steplabel">Deduced from her quizzes, worksheets, midterms and the practice final</div><h3>What the final will probably look like</h3><p><b>The shape.</b> It starts with true or false questions where you write out the word, and every false one is a true statement with ONE word flipped. Then a matching block on the omics technologies, which she announced in class. Then multiple choice. Then five to seven open ended problem questions where you show your work. She said to expect about 48 to 50 questions. The points split about a third for each course period, with weeks 8 to 10 slightly overemphasized, because that third has only four lectures.</p><p><b>Near certain, because she announced them.</b> The Lecture 20 matching block: match each sequencing approach to what it does (worked as the first entry below). Volcano plot questions: she said in Lecture 19, there will be some volcano plot questions on the final as well. And an evidence matching question in a new flavor: after Lecture 19 Poll 0 she said she could ask flavors of that question about a different open question, matching evidence to it (worked below).</p><p><b>Her most reused problem engines.</b> Expect several of these, re-skinned with fresh numbers: an RPK and RPKM table; mean centering one value from a small table; a heat map question whose wrong options compare across genes or call black zero; N50 from a contig list, with the half total planted as a trap answer; coverage and pooling; a Sanger gel or Illumina cluster question asking for the template strand; a distance matrix turned into a tree. These have appeared at every level of the course: poll, quiz, worksheet, midterm, practice final.</p><p><b>Taught but never tested anywhere.</b> The mutation rate arithmetic: about 1 mutation per 10 billion bases copied, about 0.3 new mutations per genome copy, which is why cells do not all carry the same DNA. The cancer contract breaking trait list as a set. Naked mole rat hyaluronan making the space between cells hard to navigate. The idea that a consensus sequence hides minority variants. The omics definitions metabolomics and pharmacogenomics. The Hox counts: the eumetazoan ancestor had 4 Hox genes, and sponges already carry Hox homologs.</p><p><b>Not coming, by her own statements.</b> No calculating Fst or p values from raw data; she said those are read and interpret only. Nothing unique to the week 4 annotation worksheet. Nothing from the week 6 communication worksheet. No opinion poll content.</p></div>
+      <h3 style="margin-top:20px">Deduced from her past exams</h3>
+      <div id="predictedList"></div>
+      <h3 style="margin-top:20px">Sneaky combinations: pieces she taught separately, never combined</h3>
       <div id="sneakyList"></div>
     </div>
   </section>
@@ -3139,7 +3143,7 @@ var SKILLS7=['terms','trees'];
   document.getElementById('lecBtn20').addEventListener('click', function(){ setLecture('lec20'); refreshScope(); showToast('Lecture 20: Thu Dec 3, 2026'); document.getElementById('contentTop').scrollIntoView({behavior:'smooth'}); });
   document.getElementById('lecBtnAll').addEventListener('click', function(){ setLecture('all'); refreshScope(); showToast('All Lectures: cumulative review'); document.getElementById('contentTop').scrollIntoView({behavior:'smooth'}); });
   document.getElementById('lecBtnWs').addEventListener('click', function(){ showWorksheetsView(); document.getElementById('contentTop').scrollIntoView({behavior:'smooth'}); });
-  // ---------- Possible Exam Questions (sneaky combinations) ----------
+  // ---------- Possible Final Questions ----------
   var SNEAKY=[
     {title:'The one that already happened: the cluster error', from:'Midterm 1, Question 25 • pieces taught in Lecture 5',
      q:'A polymerase makes a mistake while building an Illumina cluster, or later while sequencing. Which event gives the lowest quality score?',
@@ -3244,6 +3248,83 @@ var SKILLS7=['terms','trees'];
     });
     wrap.innerHTML=h;
   }
+  var PREDICTED=[
+    {title:'The matching block she announced out loud', from:'Lecture 20 review • announced in class',
+     q:'Match each approach to what it does: (a) reads are aligned to a known reference genome and differences from the reference are called; (b) a mixed sample from the environment is sequenced and matched against a database to find who is there and in what amounts; (c) only one marker gene is amplified from a mixed sample by PCR; (d) a genome is assembled from overlapping reads with no reference at all; (e) RNA is converted to cDNA, mapped, and reads per gene are counted; (f) the same position is read ten thousand times so variants present in a small fraction of cells can be found.',
+     steps:[
+       'Ask one question per item: is there a reference genome or not? No reference at all means de novo assembly: that is (d).',
+       'If there is a reference and the sample is one organism, aligning reads and calling the differences is resequencing: that is (a).',
+       'If the sample is a mixture from the environment, it is metagenomics. All of the DNA sequenced means whole genome metagenomics: that is (b). One PCR amplified marker gene means amplicon, also called targeted, metagenomics: that is (c).',
+       'If the starting material is RNA turned into cDNA and the output is counts of reads per gene, it is RNA-seq: that is (e).',
+       'If the same spot is read thousands of times to catch rare variants inside a population of cells, it is deep sequencing: that is (f).'],
+     trap:'Resequencing and deep sequencing both use a reference. The difference is depth and purpose: one genome\u2019s variants versus a population\u2019s rare variants. Amplicon and whole genome metagenomics both start from a mixed sample; the difference is one marker gene versus everything.',
+     verdict:'She announced this matching block in the last lecture, word for word. It is the closest thing to a guaranteed question on the final.'},
+    {title:'Evidence matched to the right open question', from:'Lecture 19 • announced as a hint after Poll 0',
+     q:'Which piece of evidence best supports the idea that early RNA molecules could JOIN into longer chains? (a) Nucleobases found in the Murchison meteorite. (b) Short RNA pieces of 5 to 6 bases acting as templates for building longer ones on mineral surfaces. (c) The catalytic center of the ribosome is made of RNA. (d) A lab made ribozyme that copies RNA.',
+     steps:[
+       'Name the bucket the question asks about before looking at the options. This one asks about JOINING.',
+       'Bucket 1 is monomer origin: Miller-Urey, deep sea vents, meteorite nucleobases. Option (a) is true, but it is bucket 1.',
+       'Bucket 3 is catalysis and copying proof: the ribosome heart is a ribozyme, self splicing introns, the three lab ribozyme polymerase papers from 2001, 2011 and 2016. Options (c) and (d) are true, but bucket 3.',
+       'Bucket 2 is joining: mineral surfaces, clay in the slides and hydroxyapatite in her spoken version, plus mini-mer templates. Option (b) is the joining evidence.'],
+     trap:'Every wrong option is a true fact from the wrong bucket. Knowing the facts is not enough; the question tests which open question each fact answers.',
+     verdict:'Match the evidence to the bucket named in the question. Joining means mineral surfaces and mini-mer templates.'},
+    {title:'Odds ratio from a small table', from:'Lecture 10 and Worksheet 5 • worked once, never on a timed exam',
+     q:'In a GWAS, people with allele G: 25 have the disease, 75 do not. People with allele T: 10 have the disease, 90 do not. What is the odds ratio for G compared to T, and what does it mean?',
+     steps:[
+       'Odds inside one allele group means: yes divided by no, inside that group only. For G: 25 divided by 75 = 1/3.',
+       'Same move for T: 10 divided by 90 = 1/9.',
+       'The odds ratio is the asked allele\u2019s odds divided by the other allele\u2019s odds, in the order the question names: (1/3) divided by (1/9) = 3.',
+       'Read the number: above 1 is the risk side, exactly 1 is no association, below 1 is protection. So 3 means people with G have 3 times the odds of the disease compared with people with T.'],
+     trap:'Dividing all the yeses by all the nos, or flipping which allele goes on top. The fold order rule applies here too: the allele named first, G compared to T, goes on top.',
+     verdict:'Odds within each group first, then divide in the order named. Answer: 3, a risk allele.'},
+    {title:'Most complete assembly: contigs against chromosomes', from:'Lecture 5 • appeared once, on Quiz 3, never repeated',
+     q:'Four assemblies. Species A has 24 chromosomes and its assembly has 26 contigs. Species B has 40 chromosomes and 400 contigs. Species C has 12 chromosomes and 12 contigs. Species D has 30 chromosomes and 60 contigs. Which assembly is most complete?',
+     steps:[
+       'In a perfect assembly, each chromosome ends up as one contig, so the contig count and the chromosome count match.',
+       'Extra contigs beyond the chromosome count mean chromosomes are still broken into pieces.',
+       'Compare each pair: A has 2 extra pieces, B has 360 extra, C has zero extra, D has 30 extra.',
+       'C, with contigs exactly equal to chromosomes, is the most complete, even though its contig count is the smallest number on the page.'],
+     trap:'Picking the biggest genome, or the most contigs because more pieces feels like more data, or the species you recognize. The comparison is always contigs against that same species\u2019 own chromosome number.',
+     verdict:'Most complete means contigs closest to the chromosome count. An exact match wins.'},
+    {title:'Proteomics: put the mass spec steps in order', from:'Lecture 18 • taught and re-learned, never assessed anywhere',
+     q:'Put the proteomics steps in order: (1) peptides are sorted by their mass to charge ratio; (2) a protein is cut into peptides by an enzyme; (3) peptides are charged by adding protons; (4) peptides are fragmented again so their amino acid sequence can be read.',
+     steps:[
+       'A whole protein is too big to weigh directly, so it is cut into peptides first. Step (2) goes first.',
+       'The machine can only push and sort things that carry a charge, so protons are added next. Step (3).',
+       'Charged peptides are sorted by mass to charge, written m/z. Step (1).',
+       'Only after sorting can one peptide at a time be broken again to read its amino acid order. Step (4). Final order: 2, 3, 1, 4.'],
+     trap:'Sorting before charging, when there is nothing the machine can push, or reading the sequence before the first sort, when you would be reading a mixture. Each step only works because the step before it happened.',
+     verdict:'Cut, charge, sort by mass to charge, then fragment to read the sequence.'},
+    {title:'Which iPSC sample do you trust?', from:'Lecture 16 Polls 4 to 6 • polled three times, never examined',
+     q:'A figure shows methylation across genome regions for an ES cell and two iPSC samples. Sample A matches the ES cell almost everywhere except one region where many genes stay silenced. Sample B matches the ES cell across the whole figure. Which sample is the better reprogramming result, and what went wrong in the other one?',
+     steps:[
+       'The goal of reprogramming is a cell that matches the ES cell\u2019s pattern, not one that merely looks close.',
+       'Compare region by region, not by overall impression.',
+       'The sample with a whole region still silenced kept the old cell type\u2019s memory in that region. That is incomplete reprogramming.',
+       'The sample matching everywhere is the better result, and the silenced region is the failure, even if it is the only difference on the figure.'],
+     trap:'Resemble is not identical. Calling both samples fine because they mostly match repeats the exact mistake Polls 4, 5 and 6 were built to catch.',
+     verdict:'Pick the sample that matches the ES cell in every region. A leftover silenced region means retained memory and failed reprogramming there.'},
+    {title:'Rarefaction: highest is not the same as best measured', from:'Lecture 13 and Quiz 6 • the two part version has never been on an exam',
+     q:'A rarefaction figure shows four sites. Site 1\u2019s curve is the highest but still rising at the last sample. Site 2\u2019s curve is lower but flattened early, with small error bars. Site 3\u2019s curve is in the middle and still creeping up. Site 4\u2019s curve flattened late. (a) Which site has the highest measured species richness? (b) Which site\u2019s richness is measured most accurately?',
+     steps:[
+       'The two halves are different questions with different answers. Do not give one site for both.',
+       'Highest measured richness means the tallest curve at the right edge: Site 1.',
+       'Most accurate means the estimate has stopped moving: the curve flattened and the error bars are small, so more sampling would not change the number: Site 2.',
+       'A curve still rising means the true richness is higher than what is shown. That site is underestimated, however tall it already is.'],
+     trap:'Answering Site 1 for both halves because it is biggest, or calling the flattened low curve badly measured. Flat is the sign of a finished measurement, not a poor one.',
+     verdict:'Highest curve wins part (a). Earliest flat curve with small error bars wins part (b). They are usually different sites.'}
+  ];
+  function renderPredicted(){
+    var wrap=document.getElementById('predictedList'); if(!wrap) return;
+    var h='';
+    PREDICTED.forEach(function(s,i){
+      h+='<div class="interp-sec"><div class="steplabel">'+s.from+'</div><h3>'+(i+1)+'. '+s.title+'</h3>';
+      h+='<p><b>The question could look like this:</b> '+s.q+'</p><ol style="margin:6px 0 6px 18px;padding:0">';
+      s.steps.forEach(function(st){ h+='<li style="margin:4px 0">'+st+'</li>'; });
+      h+='</ol><p><b>The trap:</b> '+s.trap+'</p><p><b>Verdict:</b> '+s.verdict+'</p></div>';
+    });
+    wrap.innerHTML=h;
+  }
   function showSneakyView(){
     document.querySelectorAll('.panel').forEach(function(p){ p.classList.remove('active'); });
     var el=document.getElementById('sneakyPanel'); if(el) el.classList.add('active');
@@ -3252,6 +3333,7 @@ var SKILLS7=['terms','trees'];
     var cc=document.getElementById('continueCard'); if(cc) cc.style.display='none';
     document.querySelectorAll('.side-entry').forEach(function(x){ var on=x.id==='lecBtnSneaky'; x.classList.toggle('selected', on); x.setAttribute('aria-pressed', on?'true':'false'); });
     renderSneaky();
+    renderPredicted();
     renderPathUI();
   }
   document.getElementById('lecBtnSneaky').addEventListener('click', function(){ showSneakyView(); document.getElementById('contentTop').scrollIntoView({behavior:'smooth'}); });
@@ -6900,7 +6982,7 @@ var SKILLS7=['terms','trees'];
 
   // init
   var startLec=(pathStore.lecture && pathStore.lecture!=='worksheets') ? pathStore.lecture : 'lec8';
-  setLecture(startLec); renderCard(); renderQuiz(); newDrill(); newExamQ(); updateProgress(); renderSkills(); renderWorksheets(); renderPathUI();renderWorksheets(); renderSneaky(); renderPathUI();
+  setLecture(startLec); renderCard(); renderQuiz(); newDrill(); newExamQ(); updateProgress(); renderSkills(); renderWorksheets(); renderPathUI();renderWorksheets(); renderSneaky(); renderPredicted(); renderPathUI();
 })();
 </script>
 </body>
